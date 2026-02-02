@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine 💖</title>
+
+  <style>
+    body {
+      background-color: black;
+      color: white;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      padding-top: 50px;
+    }
+
+    h1 {
+      color: #d81b60; /* dark pink */
+      margin-bottom: 20px;
+    }
+
+    img {
+      width: 250px;
+      margin-bottom: 30px;
+    }
+
+    .yes-button {
+      background-color: #ff69b4; /* pink box */
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-right: 15px;
+    }
+
+    .no-button {
+      background-color: white;
+      color: black;
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Will you be my Valentine?</h1>
+
+  <!-- Image -->
+  <img src="0067b959-66b5-4acc-840a-ab336d7e4a2c.png" alt="Cute Valentine Image">
+
+  <!-- Buttons -->
+  <div>
+    <button class="yes-button" onclick="handleYesClick()">Yes</button>
+    <button class="no-button" onclick="handleNoClick()">No</button>
+  </div>
+
+  <script>
+    const messages = [
+      "Are you sure?",
+      "Think again 😢",
+      "Pleaseeee 🥺",
+      "Don’t break my heart 💔",
+      "Last chance!"
+    ];
+
+    let messageIndex = 0;
+
+    function handleNoClick() {
+      const noButton = document.querySelector('.no-button');
+      const yesButton = document.querySelector('.yes-button');
+
+      noButton.textContent = messages[messageIndex];
+      messageIndex = (messageIndex + 1) % messages.length;
+
+      const currentSize = parseFloat(
+        window.getComputedStyle(yesButton).fontSize
+      );
+
+      yesButton.style.fontSize = `${currentSize * 1.4}px`;
+    }
+
+    function handleYesClick() {
+      alert("YAYYY 💖 Happy Valentine’s!");
+    }
+  </script>
+
+</body>
+</html>
